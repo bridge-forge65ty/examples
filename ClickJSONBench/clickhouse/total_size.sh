@@ -10,4 +10,4 @@ fi
 DB_NAME="$1"
 TABLE_NAME="$2"
 
-clickhouse-client --query "SELECT total_bytes FROM system.tables WHERE database = '$DB_NAME' AND name = '$TABLE_NAME'"
+clickhouse-client --query "SELECT sum(bytes_on_disk) FROM system.parts WHERE database = '$DB_NAME' AND table = '$TABLE_NAME' AND active"
